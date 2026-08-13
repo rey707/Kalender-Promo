@@ -30,23 +30,33 @@
     }
 
     .header {
-      background: linear-gradient(135deg, var(--primary) 0%, #003366 100%);
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
-      border-bottom: 5px solid var(--secondary);
+      background: #ffffff;
+      padding: 25px 0;
+      border-bottom: 4px solid var(--secondary);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      text-align: left;
+      flex-wrap: wrap;
     }
 
     .header h1 {
       font-family: 'Space Grotesk', sans-serif;
-      margin: 0 0 10px;
+      margin: 0 0 5px;
       font-size: 28px;
       letter-spacing: 0.5px;
+      color: var(--primary);
     }
 
     .header p {
       margin: 0;
-      color: #D0E1F9;
+      color: var(--text-muted);
       font-size: 15px;
     }
 
@@ -224,15 +234,14 @@
 <body>
 
   <div class="header">
-    <div class="header" style="padding: 25px 0;">
-  <div style="max-width: 1100px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 25px; text-align: left; flex-wrap: wrap;">
-    <img src="logo-pepsico.avif" alt="PepsiCo Logo" style="height: 65px; background: #ffffff; padding: 8px 16px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
-    <div style="flex: 1; min-width: 300px;">
-      <h1 style="font-family: 'Space Grotesk', sans-serif; margin: 0 0 5px; font-size: 28px; letter-spacing: 0.5px; color: white;">Katalog Harga Produk PepsiCo</h1>
-      <p style="margin: 0; color: #D0E1F9; font-size: 15px;">Price List Include & Exclude PPN (Update: Februari 2026)</p>
+    <div class="header-inner">
+      <img src="logo-pepsico.avif" alt="PepsiCo Logo" style="height: 90px;">
+      <div style="flex: 1; min-width: 300px;">
+        <h1>Katalog Harga Produk PepsiCo</h1>
+        <p>Price List Include & Exclude PPN (Update: Februari 2026)</p>
+      </div>
     </div>
   </div>
-</div>
 
   <div class="container">
     
