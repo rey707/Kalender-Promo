@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Harga Produk PepsiCo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #004B93;
+      --secondary: #E31837;
+      --bg: #F4F7F6;
+      --card: #FFFFFF;
+      --text: #333333;
+      --text-muted: #666666;
+      --border: #E0E0E0;
+      --lays: #FDBB11;
+      --cheetos: #F05A28;
+      --doritos: #E31837;
+    }
+    
+    * { box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, #003366 100%);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      border-bottom: 5px solid var(--secondary);
+    }
+
+    .header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 0 0 10px;
+      font-size: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    .header p {
+      margin: 0;
+      color: #D0E1F9;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .summary-card .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .summary-card .value {
+      font-size: 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .search-box {
+      padding: 10px 15px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 300px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .table-container {
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+
+    th {
+      background: #F8FAFC;
+      padding: 15px;
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 15px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: #F8FAFC;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+    }
+
+    .brand-lays { background: var(--lays); color: #8C6200; }
+    .brand-cheetos { background: var(--cheetos); }
+    .brand-doritos { background: var(--doritos); }
+
+    .price-col {
+      text-align: right;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .price-inc {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .price-exc {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .barcode {
+      font-family: monospace;
+      color: var(--text-muted);
+      background: #F1F5F9;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .controls { flex-direction: column; align-items: flex-start; }
+      .search-box { max-width: 100%; }
+      .filters { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Katalog Harga Produk PepsiCo</h1>
+    <p>Price List Include & Exclude PPN (Update: Februari 2026)</p>
+  </div>
+
+  <div class="container">
+    
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="label">Total SKU</div>
+        <div class="value">17</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">PPN Rate</div>
+        <div class="value">11%</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">Kategori Utama</div>
+        <div class="value">Lay's, Cheetos, Doritos</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Cari nama produk atau barcode...">
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterBrand('all')">Semua</button>
+        <button class="filter-btn" onclick="filterBrand('Lay\'s')">Lay's</button>
+        <button class="filter-btn" onclick="filterBrand('Cheetos')">Cheetos</button>
+        <button class="filter-btn" onclick="filterBrand('Doritos')">Doritos</button>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table id="productTable">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Brand</th>
+            <th>Nama Produk</th>
+            <th>Isi/Ctn</th>
+            <th>Barcode</th>
+            <th class="price-col">Harga/Pcs (Exc)</th>
+            <th class="price-col">Harga/Pcs (Inc)</th>
+            <th class="price-col">Harga/Ctn (Exc)</th>
+            <th class="price-col">Harga/Ctn (Inc)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- LAY'S -->
+          <tr data-brand="Lay's">
+            <td>1</td>
+            <td><span class="brand-tag brand-lays">Lay's</span></td>
+            <td>Lay's Rumput Laut 45g</td>
+            <td>24</td>
+            <td><span class="barcode">8994462790000</span></td>
+            <td class="price-col price-exc">Rp 7.117</td>
+            <td class="price-col price-inc">Rp 7.900</td>
+            <td class="price-col price-exc">Rp 170.808</td>
+            <td class="price-col price-inc">Rp 189.597</td>
+          </tr>
+          <tr data-brand="Lay's">
+            <td>2</td>
+            <td><span class="brand-tag brand-lays">Lay's</span></td>
+            <td>Lay's Rumput Laut 64g</td>
+            <td>22</td>
+            <td><span class="barcode">8994462790024</span></td>
+            <td class="price-col price-exc">Rp 9.878</td>
+            <td class="price-col price-inc">Rp 10.965</td>
+            <td class="price-col price-exc">Rp 217.316</td>
+            <td class="price-col price-inc">Rp 241.221</td>
+          </tr>
+          <tr data-brand="Lay's">
+            <td>3</td>
+            <td><span class="brand-tag brand-lays">Lay's</span></td>
+            <td>Lay's Rumput Laut 105g</td>
+            <td>14</td>
+            <td><span class="barcode">8994462790178</span></td>
+            <td class="price-col price-exc">Rp 13.039</td>
+            <td class="price-col price-inc">Rp 14.473</td>
+            <td class="price-col price-exc">Rp 182.546</td>
+            <td class="price-col price-inc">Rp 202.626</td>
+          </tr>
+          <tr data-brand="Lay's">
+            <td>4</td>
+            <td><span class="brand-tag brand-lays">Lay's</span></td>
+            <td>Lay's Wavy Sapi Bakar 45g</td>
+            <td>24</td>
+            <td><span class="barcode">8994462790048</span></td>
+            <td class="price-col price-exc">Rp 7.117</td>
+            <td class="price-col price-inc">Rp 7.900</td>
+            <td class="price-col price-exc">Rp 170.808</td>
+            <td class="price-col price-inc">Rp 189.597</td>
+          </tr>
+          <tr data-brand="Lay's">
+            <td>5</td>
+            <td><span class="brand-tag brand-lays">Lay's</span></td>
+            <td>Lay's Wavy Sapi Bakar 64g</td>
+            <td>22</td>
+            <td><span class="barcode">8994462790062</span></td>
+            <td class="price-col price-exc">Rp 9.878</td>
+            <td class="price-col price-inc">Rp 10.965</td>
+            <td class="price-col price-exc">Rp 217.316</td>
+            <td class="price-col price-inc">Rp 241.221</td>
+          </tr>
+          <tr data-brand="Lay's">
+            <td>6</td>
+            <td><span class="brand-tag brand-lays">Lay's</span></td>
+            <td>Lay's Wavy Sapi Bakar 105g</td>
+            <td>14</td>
+            <td><span class="barcode">8994462790161</span></td>
+            <td class="price-col price-exc">Rp 13.039</td>
+            <td class="price-col price-inc">Rp 14.473</td>
+            <td class="price-col price-exc">Rp 182.546</td>
+            <td class="price-col price-inc">Rp 202.626</td>
+          </tr>
+          <tr data-brand="Lay's">
+            <td>7</td>
+            <td><span class="brand-tag brand-lays">Lay's</span></td>
+            <td>Lay's Wavy Spicy Seaweed 64g</td>
+            <td>22</td>
+            <td><span class="barcode">8994462790208</span></td>
+            <td class="price-col price-exc">Rp 9.878</td>
+            <td class="price-col price-inc">Rp 10.965</td>
+            <td class="price-col price-exc">Rp 217.316</td>
+            <td class="price-col price-inc">Rp 241.221</td>
+          </tr>
+          <tr data-brand="Lay's">
+            <td>8</td>
+            <td><span class="brand-tag brand-lays">Lay's</span></td>
+            <td>Lay's Wavy Spicy Seaweed 105g</td>
+            <td>14</td>
+            <td><span class="barcode">8994462790215</span></td>
+            <td class="price-col price-exc">Rp 13.039</td>
+            <td class="price-col price-inc">Rp 14.473</td>
+            <td class="price-col price-exc">Rp 182.546</td>
+            <td class="price-col price-inc">Rp 202.626</td>
+          </tr>
+
+          <!-- CHEETOS -->
+          <tr data-brand="Cheetos">
+            <td>9</td>
+            <td><span class="brand-tag brand-cheetos">Cheetos</span></td>
+            <td>Cheetos Jagung Bakar Keju 60g</td>
+            <td>30</td>
+            <td><span class="barcode">8994462790086</span></td>
+            <td class="price-col price-exc">Rp 5.360</td>
+            <td class="price-col price-inc">Rp 5.949</td>
+            <td class="price-col price-exc">Rp 160.794</td>
+            <td class="price-col price-inc">Rp 178.481</td>
+          </tr>
+          <tr data-brand="Cheetos">
+            <td>10</td>
+            <td><span class="brand-tag brand-cheetos">Cheetos</span></td>
+            <td>Cheetos Sweetos 120g</td>
+            <td>14</td>
+            <td><span class="barcode">8994462790345</span></td>
+            <td class="price-col price-exc">Rp 9.189</td>
+            <td class="price-col price-inc">Rp 10.200</td>
+            <td class="price-col price-exc">Rp 128.652</td>
+            <td class="price-col price-inc">Rp 142.803</td>
+          </tr>
+          <tr data-brand="Cheetos">
+            <td>11</td>
+            <td><span class="brand-tag brand-cheetos">Cheetos</span></td>
+            <td>Cheetos Jagung Bakar Keju 120g</td>
+            <td>14</td>
+            <td><span class="barcode">8994462790109</span></td>
+            <td class="price-col price-exc">Rp 9.189</td>
+            <td class="price-col price-inc">Rp 10.200</td>
+            <td class="price-col price-exc">Rp 128.652</td>
+            <td class="price-col price-inc">Rp 142.803</td>
+          </tr>
+          <tr data-brand="Cheetos">
+            <td>12</td>
+            <td><span class="brand-tag brand-cheetos">Cheetos</span></td>
+            <td>Cheetos Keju 60g</td>
+            <td>30</td>
+            <td><span class="barcode">8994462790093</span></td>
+            <td class="price-col price-exc">Rp 5.360</td>
+            <td class="price-col price-inc">Rp 5.949</td>
+            <td class="price-col price-exc">Rp 160.794</td>
+            <td class="price-col price-inc">Rp 178.481</td>
+          </tr>
+          <tr data-brand="Cheetos">
+            <td>13</td>
+            <td><span class="brand-tag brand-cheetos">Cheetos</span></td>
+            <td>Cheetos Keju 120g</td>
+            <td>14</td>
+            <td><span class="barcode">8994462790116</span></td>
+            <td class="price-col price-exc">Rp 9.189</td>
+            <td class="price-col price-inc">Rp 10.200</td>
+            <td class="price-col price-exc">Rp 128.652</td>
+            <td class="price-col price-inc">Rp 142.803</td>
+          </tr>
+
+          <!-- DORITOS -->
+          <tr data-brand="Doritos">
+            <td>14</td>
+            <td><span class="brand-tag brand-doritos">Doritos</span></td>
+            <td>Doritos Jagung Bakar 55g</td>
+            <td>42</td>
+            <td><span class="barcode">8994462790123</span></td>
+            <td class="price-col price-exc">Rp 5.360</td>
+            <td class="price-col price-inc">Rp 5.949</td>
+            <td class="price-col price-exc">Rp 225.112</td>
+            <td class="price-col price-inc">Rp 249.874</td>
+          </tr>
+          <tr data-brand="Doritos">
+            <td>15</td>
+            <td><span class="brand-tag brand-doritos">Doritos</span></td>
+            <td>Doritos Jagung Bakar 120g</td>
+            <td>24</td>
+            <td><span class="barcode">8994462790147</span></td>
+            <td class="price-col price-exc">Rp 8.806</td>
+            <td class="price-col price-inc">Rp 9.775</td>
+            <td class="price-col price-exc">Rp 211.344</td>
+            <td class="price-col price-inc">Rp 234.592</td>
+          </tr>
+          <tr data-brand="Doritos">
+            <td>16</td>
+            <td><span class="brand-tag brand-doritos">Doritos</span></td>
+            <td>Doritos Nacho Cheese 120g</td>
+            <td>24</td>
+            <td><span class="barcode">8994462790338</span></td>
+            <td class="price-col price-exc">Rp 8.806</td>
+            <td class="price-col price-inc">Rp 9.775</td>
+            <td class="price-col price-exc">Rp 211.344</td>
+            <td class="price-col price-inc">Rp 234.592</td>
+          </tr>
+          <tr data-brand="Doritos">
+            <td>17</td>
+            <td><span class="brand-tag brand-doritos">Doritos</span></td>
+            <td>Doritos Sambal Salsa 120g</td>
+            <td>24</td>
+            <td><span class="barcode">8994462790154</span></td>
+            <td class="price-col price-exc">Rp 8.806</td>
+            <td class="price-col price-inc">Rp 9.775</td>
+            <td class="price-col price-exc">Rp 211.344</td>
+            <td class="price-col price-inc">Rp 234.592</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      <p>Catatan: Harga/Pcs (Exc PPN) & Isi/Carton adalah input dasar. Harga (Inc PPN) dan Harga/Carton dihitung otomatis berdasarkan PPN Rate 11%.</p>
+      <p>Exclude: Cheetos Puff Cheese & Lay's Stax</p>
+    </div>
+  </div>
+
+  <script>
+    // Fitur pencarian
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+      let filter = this.value.toLowerCase();
+      let rows = document.querySelectorAll('#productTable tbody tr');
+      
+      rows.forEach(row => {
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? '' : 'none';
+      });
+    });
+
+    // Fitur filter kategori (Brand)
+    function filterBrand(brand) {
+      // Update tombol aktif
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      // Filter tabel
+      let rows = document.querySelectorAll('#productTable tbody tr');
+      rows.forEach(row => {
+        if (brand === 'all') {
+          row.style.display = '';
+        } else {
+          row.style.display = row.getAttribute('data-brand') === brand ? '' : 'none';
+        }
+      });
+      
+      // Kosongkan kolom pencarian
+      document.getElementById('searchInput').value = '';
+    }
+  </script>
+</body>
+</html>
